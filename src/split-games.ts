@@ -19,6 +19,8 @@ export function split(input:string, options:PgnOptions = {startRule: "games"}):S
     let res: SplitGame[] = []
     let g: SplitGame = { tags: '', pgn: '', all: ''}
     result.forEach(function (part) {
+        // Ignore a BOM, as the grammar does (#349). There may be one before each game, if files were joined.
+        part = part.replace(/^\uFEFF/, '')
         if (part.startsWith('[')) {
             g.tags = part
         } else if (part) {

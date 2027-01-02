@@ -49,6 +49,11 @@ shouldAbleToSplitOneGame('with some content in both sections with additional new
     let res = splitGames('[Event "My Event"]\n\n\n\n1. e4 e5 *')
     assert.ok(res)
 });
+shouldAbleToSplitOneGame('with BOM at the beginning', () => {
+    let res = splitGames('\uFEFF[Event "My Event"]\n\n1. e4 e5 *')
+    assert.equal(res, [{ tags: '[Event "My Event"]', pgn: '1. e4 e5 *', all: '[Event "My Event"]\n\n1. e4 e5 *' }])
+    assert.equal(splitGames('\uFEFF1. e4 e5 *'), [{ tags: '', pgn: '1. e4 e5 *', all: '1. e4 e5 *' }])
+});
 
 shouldAbleToSplitOneGame.run();
 
@@ -115,6 +120,11 @@ whenReadingManyGames("#462 handle additional newlines in game", function (done) 
         assert.ok(res)
         assert.is(res.length,8)
     })
+})
+whenReadingManyGames("should ignore a BOM at the beginning of each game", () => {
+    let res = splitGames('\uFEFF[Event "A"]\r\n\r\n1. e4 *\r\n\r\n\uFEFF[Event "B"]\r\n\r\n1. d4 *\r\n')
+    assert.equal(res.map((game) => game.tags), ['[Event "A"]', '[Event "B"]'])
+    assert.equal(res.map((game) => parseGame(game.all).tags?.Event), ['A', 'B'])
 })
 
 whenReadingManyGames.run();

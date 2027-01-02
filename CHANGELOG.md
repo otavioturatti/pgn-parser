@@ -10,6 +10,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 * Ignore a result at the end of a variation, like `(1. d4 d5 1-0)` (with a message), instead of failing to read the whole file
+* `split` ignores a BOM at the beginning of the input or of a game. Before, the tags of that game were returned as the moves of an additional game.
 * [#960](https://github.com/mliebelt/pgn-parser/issues/960) Read drops with check or mate, like `N@e2+` and `Q@g2#` (Crazyhouse), instead of failing to read the file. A pawn drop without the letter, like `@g2`, is read as well.
 * [#963](https://github.com/mliebelt/pgn-parser/issues/963) Read comments behind the result, like `1. e4 1-0 {White wins}`, instead of failing to read the file. They belong to the last move (`commentAfter`), or to the game (`gameComment`) if there are no moves. The same works at the end of a variation. If moves follow without tags, the comment still belongs to the next game.
 
